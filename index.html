@@ -30,6 +30,9 @@
     </div>
     <div class="flex items-center gap-1.5">
       <input type="month" id="mobileMonthFilter" class="bg-slate-800 border border-slate-700 text-white text-xs rounded p-1 outline-none">
+      <button onclick="openCategoriesModal()" title="Manage Categories" class="p-1.5 text-emerald-300 active:text-white bg-slate-800 rounded border border-slate-700">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+      </button>
       <button onclick="openEstimatesModal()" title="Set Estimates" class="p-1.5 text-indigo-300 active:text-white bg-slate-800 rounded border border-slate-700">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
       </button>
@@ -48,15 +51,19 @@
   <div class="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
 
     <!-- Desktop Header -->
-    <header class="hidden sm:flex justify-between items-center bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+    <header class="hidden sm:flex flex-wrap justify-between items-center bg-white p-6 rounded-xl shadow-sm border border-slate-200 gap-4">
       <div>
         <h1 class="text-2xl font-bold text-slate-900">Expense Tracker</h1>
         <p class="text-sm text-slate-500">Track daily spending, monthly totals & estimates</p>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <label for="desktopMonthFilter" class="text-sm font-semibold text-slate-600">Month:</label>
-        <input type="month" id="desktopMonthFilter" class="border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none mr-2">
+        <input type="month" id="desktopMonthFilter" class="border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none mr-1">
         
+        <button onclick="openCategoriesModal()" title="Add, edit or remove categories" class="border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+          <span>Categories</span>
+        </button>
         <button onclick="openEstimatesModal()" title="Set monthly budget estimates" class="border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
           <span>Set Estimates</span>
@@ -107,19 +114,12 @@
             <input type="number" step="0.01" min="0.01" id="dt-amount" required placeholder="0.00" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Category</label>
+            <div class="flex justify-between items-center mb-1">
+              <label class="block text-xs font-semibold text-slate-600 uppercase">Category</label>
+              <button type="button" onclick="openCategoriesModal()" class="text-[11px] font-semibold text-indigo-600 hover:underline">+ Manage</button>
+            </div>
             <select id="dt-category" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
-              <option value="Food & Dining">Food & Dining</option>
-              <option value="Groceries">Groceries</option>
-              <option value="Committed bills">Committed bills</option>
-              <option value="Funds & Savings">Funds & Savings</option>
-              <option value="Loan & EMI">Loan & EMI</option>
-              <option value="Transportation">Transportation</option>
-              <option value="Utilities">Utilities & Bills</option>
-              <option value="Entertainment">Entertainment</option>
-              <option value="Shopping">Shopping</option>
-              <option value="Healthcare">Healthcare</option>
-              <option value="Other">Other</option>
+              <!-- Populated dynamically -->
             </select>
           </div>
           <div>
@@ -138,13 +138,13 @@
           <div class="flex justify-between items-center mb-3">
             <div>
               <h3 class="text-base sm:text-lg font-bold text-slate-800">Monthly Expense & Estimates</h3>
-              <p class="text-xs text-slate-400">Shows current spent and % covered against your hidden estimate</p>
+              <p class="text-xs text-slate-400">Tap any category to view its expenses</p>
             </div>
             <button onclick="openEstimatesModal()" class="text-indigo-600 hover:text-indigo-800 text-xs font-semibold underline">
               Edit Estimates
             </button>
           </div>
-          <div id="categoryBreakdown" class="space-y-4"></div>
+          <div id="categoryBreakdown" class="space-y-2.5"></div>
         </div>
 
         <!-- History Container -->
@@ -202,19 +202,12 @@
           <input type="number" step="0.01" min="0.01" id="mb-amount" required placeholder="0.00" class="w-full border border-slate-300 rounded-lg p-3 text-base outline-none focus:ring-2 focus:ring-indigo-500">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Category</label>
+          <div class="flex justify-between items-center mb-1">
+            <label class="block text-xs font-semibold text-slate-600 uppercase">Category</label>
+            <button type="button" onclick="openCategoriesModal()" class="text-xs font-semibold text-indigo-600">+ Manage Categories</button>
+          </div>
           <select id="mb-category" class="w-full border border-slate-300 rounded-lg p-3 text-base outline-none bg-white focus:ring-2 focus:ring-indigo-500">
-            <option value="Food & Dining">Food & Dining</option>
-            <option value="Groceries">Groceries</option>
-            <option value="Committed bills">Committed bills</option>
-            <option value="Funds & Savings">Funds & Savings</option>
-            <option value="Loan & EMI">Loan & EMI</option>
-            <option value="Transportation">Transportation</option>
-            <option value="Utilities">Utilities & Bills</option>
-            <option value="Entertainment">Entertainment</option>
-            <option value="Shopping">Shopping</option>
-            <option value="Healthcare">Healthcare</option>
-            <option value="Other">Other</option>
+            <!-- Populated dynamically -->
           </select>
         </div>
         <div>
@@ -223,6 +216,69 @@
         </div>
         <button type="submit" class="w-full bg-indigo-600 active:bg-indigo-700 text-white font-semibold py-3.5 rounded-lg text-base shadow">Save Expense</button>
       </form>
+    </div>
+  </div>
+
+  <!-- Category Drill-Down Expense List Modal -->
+  <div id="categoryExpensesModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl p-6 shadow-xl max-h-[85vh] flex flex-col space-y-4">
+      <div class="flex justify-between items-start border-b pb-3">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600">Category Breakdown</span>
+          <h3 id="catModalTitle" class="text-lg font-bold text-slate-900">Category</h3>
+          <p id="catModalSubtitle" class="text-xs text-slate-500"></p>
+        </div>
+        <button onclick="closeCategoryExpensesModal()" class="text-slate-400 text-2xl font-bold hover:text-slate-600 leading-none">&times;</button>
+      </div>
+
+      <!-- Summary Banner -->
+      <div class="flex justify-between items-center bg-slate-900 text-white rounded-xl px-4 py-3">
+        <div>
+          <p class="text-[11px] text-slate-400 uppercase font-semibold">Category Total</p>
+          <p id="catModalTotal" class="text-xl font-bold">₹0.00</p>
+        </div>
+        <div class="text-right">
+          <p class="text-[11px] text-slate-400 uppercase font-semibold">Entries</p>
+          <p id="catModalCount" class="text-base font-bold">0</p>
+        </div>
+      </div>
+
+      <!-- Filtered Expense Items -->
+      <div id="catModalList" class="overflow-y-auto flex-1 space-y-2.5 pr-1">
+        <!-- Dynamically populated -->
+      </div>
+
+      <div class="pt-3 border-t flex justify-end">
+        <button type="button" onclick="closeCategoryExpensesModal()" class="w-full sm:w-auto px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-lg text-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manage Categories Modal -->
+  <div id="categoriesModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-xl max-h-[90vh] flex flex-col space-y-4">
+      <div class="flex justify-between items-center border-b pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Manage Categories</h3>
+          <p class="text-xs text-slate-500">Add, rename, or remove expense categories</p>
+        </div>
+        <button onclick="closeCategoriesModal()" class="text-slate-400 text-2xl font-bold hover:text-slate-600">&times;</button>
+      </div>
+
+      <!-- Add New Category Form -->
+      <form onsubmit="addCategory(event)" class="flex gap-2">
+        <input type="text" id="newCategoryInput" required placeholder="New category name..." class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2 rounded-lg text-sm transition-colors">Add</button>
+      </form>
+
+      <!-- Existing Categories List -->
+      <div id="categoriesListContainer" class="space-y-2 overflow-y-auto pr-1 flex-1 max-h-[50vh]">
+        <!-- Dynamically populated -->
+      </div>
+
+      <div class="pt-3 border-t flex justify-end">
+        <button type="button" onclick="closeCategoriesModal()" class="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-lg text-sm">Done</button>
+      </div>
     </div>
   </div>
 
@@ -268,24 +324,76 @@
     const PATH_PREFIX = window.location.pathname.replace(/\/index\.html?$/i, '').replace(/\/$/, '') || '/root';
     const EXPENSES_STORAGE_KEY = `expense_app_${PATH_PREFIX}_data`;
     const ESTIMATES_STORAGE_KEY = `expense_app_${PATH_PREFIX}_estimates`;
+    const CATEGORIES_STORAGE_KEY = `expense_app_${PATH_PREFIX}_categories`;
 
-    // Updated categories including "Committed bills", "Funds & Savings", and "Loan & EMI"
-    const CATEGORIES = [
+    const DEFAULT_CATEGORIES = [
       "Food & Dining",
       "Groceries",
-      "Committed bills",
+      "Committed Pays",
       "Funds & Savings",
       "Loan & EMI",
       "Transportation",
       "Utilities",
-      "Entertainment",
-      "Shopping",
-      "Healthcare",
+      "Shopping & Entmnt.",
+      "Tour and Travel",
+      "Health & Insurance",
       "Other"
     ];
 
     let expenses = JSON.parse(localStorage.getItem(EXPENSES_STORAGE_KEY)) || [];
     let monthlyEstimates = JSON.parse(localStorage.getItem(ESTIMATES_STORAGE_KEY)) || {};
+    let categories = JSON.parse(localStorage.getItem(CATEGORIES_STORAGE_KEY)) || [...DEFAULT_CATEGORIES];
+    let activeDrilldownCategory = null;
+
+    // One-time automatic migration for renamed/added/removed categories in existing localStorage
+    function migrateLegacyCategories() {
+      const renameMap = {
+        "Shopping": "Shopping & Entmnt.",
+        "Committed bills": "Committed Pays",
+        "Healthcare": "Health & Insurance"
+      };
+      let changed = false;
+
+      if (localStorage.getItem(CATEGORIES_STORAGE_KEY)) {
+        categories = categories
+          .map(cat => renameMap[cat] || cat)
+          .filter(cat => cat !== "Entertainment");
+
+        if (!categories.includes("Tour and Travel")) {
+          const otherIdx = categories.indexOf("Other");
+          if (otherIdx !== -1) {
+            categories.splice(otherIdx, 0, "Tour and Travel");
+          } else {
+            categories.push("Tour and Travel");
+          }
+        }
+        categories = Array.from(new Set(categories));
+        saveCategoriesToStorage();
+      }
+
+      expenses.forEach(exp => {
+        if (renameMap[exp.category]) {
+          exp.category = renameMap[exp.category];
+          changed = true;
+        }
+      });
+      if (changed) saveExpenses();
+
+      let estChanged = false;
+      Object.keys(monthlyEstimates).forEach(month => {
+        const estObj = monthlyEstimates[month];
+        if (!estObj) return;
+        Object.keys(renameMap).forEach(oldKey => {
+          if (estObj[oldKey] !== undefined) {
+            const newKey = renameMap[oldKey];
+            estObj[newKey] = (estObj[newKey] || 0) + estObj[oldKey];
+            delete estObj[oldKey];
+            estChanged = true;
+          }
+        });
+      });
+      if (estChanged) saveEstimatesToStorage();
+    }
 
     // DOM References
     const desktopMonthFilter = document.getElementById('desktopMonthFilter');
@@ -303,6 +411,9 @@
     const estimatesModalSubtitle = document.getElementById('estimatesModalSubtitle');
     const estimatesInputsContainer = document.getElementById('estimatesInputsContainer');
     const modalTotalEstimated = document.getElementById('modalTotalEstimated');
+    const categoriesModal = document.getElementById('categoriesModal');
+    const categoriesListContainer = document.getElementById('categoriesListContainer');
+    const categoryExpensesModal = document.getElementById('categoryExpensesModal');
 
     // Helper: format date as YYYY-MM-DD
     function getTodayDateString() {
@@ -341,7 +452,6 @@
 
     // Mobile Modal Controls
     document.getElementById('openMobileModalBtn').addEventListener('click', () => {
-      // Re-default to today when opening modal if empty
       if (!document.getElementById('mb-date').value) {
         document.getElementById('mb-date').value = getTodayDateString();
       }
@@ -353,7 +463,223 @@
       mobileModal.classList.toggle('hidden', !show);
     }
 
-    // Dynamic Live Sum for Modal Form
+    // Close category drill-down modal when tapping backdrop
+    categoryExpensesModal.addEventListener('click', (e) => {
+      if (e.target === categoryExpensesModal) {
+        closeCategoryExpensesModal();
+      }
+    });
+
+    // --- Category Drill-Down Modal ---
+    function openCategoryExpensesModal(categoryName) {
+      activeDrilldownCategory = categoryName;
+      renderCategoryExpensesModal();
+      categoryExpensesModal.classList.remove('hidden');
+    }
+
+    function closeCategoryExpensesModal() {
+      activeDrilldownCategory = null;
+      categoryExpensesModal.classList.add('hidden');
+    }
+
+    function renderCategoryExpensesModal() {
+      if (!activeDrilldownCategory) return;
+
+      const selectedMonth = desktopMonthFilter.value;
+      const catExpenses = expenses
+        .filter(exp => exp.date.startsWith(selectedMonth) && exp.category === activeDrilldownCategory)
+        .sort((a, b) => {
+          if (a.date !== b.date) {
+            return new Date(b.date) - new Date(a.date);
+          }
+          const timeA = a.createdAt ? new Date(a.createdAt).getTime() : Number(a.id);
+          const timeB = b.createdAt ? new Date(b.createdAt).getTime() : Number(b.id);
+          return timeB - timeA;
+        });
+
+      const catTotal = catExpenses.reduce((sum, exp) => sum + exp.amount, 0);
+
+      document.getElementById('catModalTitle').textContent = activeDrilldownCategory;
+      document.getElementById('catModalSubtitle').textContent = `Showing expenses for ${selectedMonth}`;
+      document.getElementById('catModalTotal').textContent = `₹${catTotal.toFixed(2)}`;
+      document.getElementById('catModalCount').textContent = catExpenses.length;
+
+      const listEl = document.getElementById('catModalList');
+      listEl.innerHTML = '';
+
+      if (catExpenses.length === 0) {
+        listEl.innerHTML = `<p class="text-sm text-slate-400 italic text-center py-8">No expenses logged under "${escapeHTML(activeDrilldownCategory)}" for ${selectedMonth}.</p>`;
+        return;
+      }
+
+      catExpenses.forEach(exp => {
+        const item = document.createElement('div');
+        item.className = 'flex justify-between items-center p-3 bg-slate-50 border border-slate-200/80 rounded-xl';
+        item.innerHTML = `
+          <div class="min-w-0 pr-3">
+            <p class="font-semibold text-slate-800 text-sm truncate">${escapeHTML(exp.title)}</p>
+            <p class="text-xs text-slate-400 mt-0.5">${exp.date}</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="font-bold text-slate-900 text-sm sm:text-base">₹${exp.amount.toFixed(2)}</span>
+            <button onclick="deleteExpense('${exp.id}')" title="Delete expense" class="text-rose-500 hover:text-rose-700 p-1 rounded hover:bg-rose-50">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+            </button>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+    }
+
+    // --- Dynamic Category Dropdown Sync ---
+    function populateCategoryDropdowns() {
+      const dtSelect = document.getElementById('dt-category');
+      const mbSelect = document.getElementById('mb-category');
+      const prevDt = dtSelect.value;
+      const prevMb = mbSelect.value;
+
+      const optionsHTML = categories
+        .map(cat => `<option value="${escapeHTML(cat)}">${escapeHTML(cat)}</option>`)
+        .join('');
+
+      dtSelect.innerHTML = optionsHTML;
+      mbSelect.innerHTML = optionsHTML;
+
+      if (categories.includes(prevDt)) dtSelect.value = prevDt;
+      if (categories.includes(prevMb)) mbSelect.value = prevMb;
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, match => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[match]));
+    }
+
+    // --- Manage Categories Modal ---
+    function openCategoriesModal() {
+      renderCategoriesManager();
+      categoriesModal.classList.remove('hidden');
+    }
+
+    function closeCategoriesModal() {
+      categoriesModal.classList.add('hidden');
+      populateCategoryDropdowns();
+      render();
+    }
+
+    function renderCategoriesManager() {
+      categoriesListContainer.innerHTML = '';
+
+      if (categories.length === 0) {
+        categoriesListContainer.innerHTML = `<p class="text-xs text-slate-400 italic text-center py-4">No categories available. Add one above.</p>`;
+        return;
+      }
+
+      categories.forEach((cat, index) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 p-2.5 bg-slate-50 rounded-lg border border-slate-200';
+        row.innerHTML = `
+          <span class="text-sm font-medium text-slate-700 flex-1 truncate">${escapeHTML(cat)}</span>
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="editCategory(${index})" title="Rename" class="text-xs font-semibold text-indigo-600 hover:bg-indigo-50 px-2 py-1 rounded">Edit</button>
+            <button type="button" onclick="deleteCategory(${index})" title="Remove" class="text-xs font-semibold text-rose-500 hover:bg-rose-50 px-2 py-1 rounded">Remove</button>
+          </div>
+        `;
+        categoriesListContainer.appendChild(row);
+      });
+    }
+
+    function addCategory(e) {
+      e.preventDefault();
+      const input = document.getElementById('newCategoryInput');
+      const newName = input.value.trim();
+      if (!newName) return;
+
+      const exists = categories.some(c => c.toLowerCase() === newName.toLowerCase());
+      if (exists) {
+        alert("This category already exists.");
+        return;
+      }
+
+      categories.push(newName);
+      saveCategoriesToStorage();
+      input.value = '';
+      renderCategoriesManager();
+      populateCategoryDropdowns();
+    }
+
+    function editCategory(index) {
+      const oldName = categories[index];
+      const updated = prompt("Rename category:", oldName);
+      if (updated === null) return;
+
+      const newName = updated.trim();
+      if (!newName || newName === oldName) return;
+
+      const exists = categories.some((c, i) => i !== index && c.toLowerCase() === newName.toLowerCase());
+      if (exists) {
+        alert("Another category already has this name.");
+        return;
+      }
+
+      categories[index] = newName;
+      saveCategoriesToStorage();
+
+      let expensesUpdated = false;
+      expenses.forEach(exp => {
+        if (exp.category === oldName) {
+          exp.category = newName;
+          expensesUpdated = true;
+        }
+      });
+      if (expensesUpdated) saveExpenses();
+
+      let estimatesUpdated = false;
+      Object.keys(monthlyEstimates).forEach(month => {
+        if (monthlyEstimates[month] && monthlyEstimates[month][oldName] !== undefined) {
+          monthlyEstimates[month][newName] = monthlyEstimates[month][oldName];
+          delete monthlyEstimates[month][oldName];
+          estimatesUpdated = true;
+        }
+      });
+      if (estimatesUpdated) saveEstimatesToStorage();
+
+      renderCategoriesManager();
+      populateCategoryDropdowns();
+      render();
+    }
+
+    function deleteCategory(index) {
+      if (categories.length <= 1) {
+        alert("You must keep at least one category.");
+        return;
+      }
+
+      const target = categories[index];
+      if (!confirm(`Remove "${target}" from category options?\n\nExisting expense records under this category will remain in your history.`)) {
+        return;
+      }
+
+      categories.splice(index, 1);
+      saveCategoriesToStorage();
+
+      Object.keys(monthlyEstimates).forEach(month => {
+        if (monthlyEstimates[month] && monthlyEstimates[month][target] !== undefined) {
+          delete monthlyEstimates[month][target];
+        }
+      });
+      saveEstimatesToStorage();
+
+      renderCategoriesManager();
+      populateCategoryDropdowns();
+      render();
+    }
+
+    // --- Estimates Modal Controls ---
     function updateModalTotalEstimate() {
       const inputs = estimatesInputsContainer.querySelectorAll('input[data-category]');
       let sum = 0;
@@ -366,7 +692,6 @@
       modalTotalEstimated.textContent = `₹${sum.toFixed(2)}`;
     }
 
-    // Estimates Modal Controls
     function openEstimatesModal() {
       const selectedMonth = desktopMonthFilter.value;
       estimatesModalSubtitle.textContent = `Configuring estimates for ${selectedMonth}`;
@@ -374,21 +699,20 @@
       const currentMonthEst = monthlyEstimates[selectedMonth] || {};
       estimatesInputsContainer.innerHTML = '';
 
-      CATEGORIES.forEach(cat => {
+      categories.forEach(cat => {
         const val = currentMonthEst[cat] !== undefined ? currentMonthEst[cat] : '';
         const row = document.createElement('div');
         row.className = 'flex items-center justify-between gap-4 p-2.5 bg-slate-50 rounded-lg border border-slate-200';
         row.innerHTML = `
-          <label class="text-sm font-semibold text-slate-700 flex-1">${cat}</label>
+          <label class="text-sm font-semibold text-slate-700 flex-1">${escapeHTML(cat)}</label>
           <div class="relative w-36">
             <span class="absolute left-2.5 top-2 text-sm text-slate-400">₹</span>
-            <input type="number" step="0.01" min="0" data-category="${cat}" value="${val}" placeholder="0.00" class="w-full pl-6 pr-2 py-1.5 border border-slate-300 rounded text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="number" step="0.01" min="0" data-category="${escapeHTML(cat)}" value="${val}" placeholder="0.00" class="w-full pl-6 pr-2 py-1.5 border border-slate-300 rounded text-sm outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
         `;
         estimatesInputsContainer.appendChild(row);
       });
 
-      // Bind input events for live totaling
       estimatesInputsContainer.querySelectorAll('input[data-category]').forEach(input => {
         input.addEventListener('input', updateModalTotalEstimate);
       });
@@ -456,14 +780,21 @@
       expenses = expenses.filter(exp => exp.id !== id);
       saveExpenses();
       render();
+      if (activeDrilldownCategory) {
+        renderCategoryExpensesModal();
+      }
     }
 
     function clearAppData() {
-      if (confirm("Are you sure you want to clear all data and estimates for this expense tracker?")) {
+      if (confirm("Are you sure you want to clear all expenses, estimates, and custom categories for this tracker?")) {
         localStorage.removeItem(EXPENSES_STORAGE_KEY);
         localStorage.removeItem(ESTIMATES_STORAGE_KEY);
+        localStorage.removeItem(CATEGORIES_STORAGE_KEY);
         expenses = [];
         monthlyEstimates = {};
+        categories = [...DEFAULT_CATEGORIES];
+        populateCategoryDropdowns();
+        closeCategoryExpensesModal();
         render();
       }
     }
@@ -475,9 +806,10 @@
       }
 
       const exportPayload = {
-        version: 2,
+        version: 3,
         exportedAt: new Date().toISOString(),
         pathPrefix: PATH_PREFIX,
+        categories: categories,
         expenses: expenses,
         estimates: monthlyEstimates
       };
@@ -510,12 +842,16 @@
           
           let importedExpenses = [];
           let importedEstimates = {};
+          let importedCategories = null;
 
           if (Array.isArray(parsed)) {
             importedExpenses = parsed;
           } else if (parsed.expenses || parsed.data) {
             importedExpenses = parsed.expenses || parsed.data || [];
             importedEstimates = parsed.estimates || {};
+            if (Array.isArray(parsed.categories) && parsed.categories.length > 0) {
+              importedCategories = parsed.categories;
+            }
           }
 
           if (!Array.isArray(importedExpenses)) {
@@ -529,6 +865,7 @@
           if (replaceExisting) {
             expenses = importedExpenses;
             monthlyEstimates = importedEstimates;
+            if (importedCategories) categories = importedCategories;
           } else {
             const existingIds = new Set(expenses.map(exp => exp.id));
             const newRecords = importedExpenses.filter(exp => !existingIds.has(exp.id));
@@ -537,10 +874,17 @@
             Object.keys(importedEstimates).forEach(m => {
               monthlyEstimates[m] = { ...(monthlyEstimates[m] || {}), ...importedEstimates[m] };
             });
+
+            if (importedCategories) {
+              categories = Array.from(new Set([...categories, ...importedCategories]));
+            }
           }
 
           saveExpenses();
           saveEstimatesToStorage();
+          saveCategoriesToStorage();
+          migrateLegacyCategories();
+          populateCategoryDropdowns();
           render();
           alert("Data restored successfully!");
         } catch (err) {
@@ -557,6 +901,10 @@
 
     function saveEstimatesToStorage() {
       localStorage.setItem(ESTIMATES_STORAGE_KEY, JSON.stringify(monthlyEstimates));
+    }
+
+    function saveCategoriesToStorage() {
+      localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(categories));
     }
 
     function render() {
@@ -636,14 +984,28 @@
         }
 
         const div = document.createElement('div');
-        div.className = 'space-y-1.5';
+        div.setAttribute('role', 'button');
+        div.setAttribute('tabindex', '0');
+        div.title = `Click to view ${cat} expenses`;
+        div.className = 'group space-y-1.5 p-2.5 -mx-2.5 rounded-xl hover:bg-slate-50 active:bg-slate-100 cursor-pointer transition-colors';
+        div.addEventListener('click', () => openCategoryExpensesModal(cat));
+        div.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openCategoryExpensesModal(cat);
+          }
+        });
+
         div.innerHTML = `
-          <div class="flex justify-between items-center text-xs sm:text-sm">
-            <span class="font-medium text-slate-700 flex items-center gap-1.5">
-              ${cat}
+          <div class="flex justify-between items-center text-xs sm:text-sm gap-2">
+            <span class="font-medium text-slate-700 group-hover:text-indigo-700 flex items-center gap-1.5 transition-colors">
+              ${escapeHTML(cat)}
               ${estimate ? '<span class="text-[10px] bg-indigo-50 text-indigo-600 font-semibold px-1.5 py-0.5 rounded border border-indigo-100">Estimated</span>' : ''}
             </span>
-            <span class="text-slate-600 font-semibold">${labelText}</span>
+            <span class="text-slate-600 font-semibold flex items-center gap-1.5 shrink-0">
+              ${labelText}
+              <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </span>
           </div>
           <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
             <div class="${barColor} h-full rounded-full transition-all duration-300" style="width: ${barPercentage}%"></div>
@@ -665,8 +1027,8 @@
         tr.className = 'hover:bg-slate-50 transition-colors';
         tr.innerHTML = `
           <td class="py-3 text-slate-600 whitespace-nowrap">${exp.date}</td>
-          <td class="py-3 font-medium text-slate-800">${exp.title}</td>
-          <td class="py-3"><span class="px-2.5 py-1 text-xs font-medium bg-slate-100 text-slate-600 rounded-full">${exp.category}</span></td>
+          <td class="py-3 font-medium text-slate-800">${escapeHTML(exp.title)}</td>
+          <td class="py-3"><span class="px-2.5 py-1 text-xs font-medium bg-slate-100 text-slate-600 rounded-full">${escapeHTML(exp.category)}</span></td>
           <td class="py-3 font-semibold text-slate-900">₹${exp.amount.toFixed(2)}</td>
           <td class="py-3 text-right">
             <button onclick="deleteExpense('${exp.id}')" class="text-rose-500 hover:text-rose-700 text-xs font-semibold px-2 py-1 rounded hover:bg-rose-50">Delete</button>
@@ -688,9 +1050,9 @@
         card.className = 'flex justify-between items-center p-3.5 bg-slate-50 border border-slate-100 rounded-lg';
         card.innerHTML = `
           <div class="space-y-1">
-            <p class="font-bold text-slate-800 text-sm">${exp.title}</p>
+            <p class="font-bold text-slate-800 text-sm">${escapeHTML(exp.title)}</p>
             <div class="flex items-center gap-2">
-              <span class="text-[10px] font-semibold bg-slate-200 text-slate-700 px-2 py-0.5 rounded">${exp.category}</span>
+              <span class="text-[10px] font-semibold bg-slate-200 text-slate-700 px-2 py-0.5 rounded">${escapeHTML(exp.category)}</span>
               <span class="text-xs text-slate-400">${exp.date}</span>
             </div>
           </div>
@@ -705,6 +1067,9 @@
       });
     }
 
+    // Initial boot
+    migrateLegacyCategories();
+    populateCategoryDropdowns();
     render();
   </script>
 </body>
