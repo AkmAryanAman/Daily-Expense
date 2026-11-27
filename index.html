@@ -138,7 +138,7 @@
           <div class="flex justify-between items-center mb-3">
             <div>
               <h3 class="text-base sm:text-lg font-bold text-slate-800">Monthly Expense & Estimates</h3>
-              <p class="text-xs text-slate-400">Tap any category to view its expenses</p>
+              <p class="text-xs text-slate-400">Tap any category to view or delete its expenses</p>
             </div>
             <button onclick="openEstimatesModal()" class="text-indigo-600 hover:text-indigo-800 text-xs font-semibold underline">
               Edit Estimates
@@ -162,8 +162,7 @@
                   <th class="py-2">Date</th>
                   <th class="py-2">Title</th>
                   <th class="py-2">Category</th>
-                  <th class="py-2">Amount</th>
-                  <th class="py-2 text-right">Action</th>
+                  <th class="py-2 text-right">Amount</th>
                 </tr>
               </thead>
               <tbody id="desktopExpenseList" class="divide-y divide-slate-100"></tbody>
@@ -243,7 +242,7 @@
         </div>
       </div>
 
-      <!-- Filtered Expense Items -->
+      <!-- Filtered Expense Items (Delete available here) -->
       <div id="catModalList" class="overflow-y-auto flex-1 space-y-2.5 pr-1">
         <!-- Dynamically populated -->
       </div>
@@ -522,7 +521,7 @@
           </div>
           <div class="flex items-center gap-3 shrink-0">
             <span class="font-bold text-slate-900 text-sm sm:text-base">₹${exp.amount.toFixed(2)}</span>
-            <button onclick="deleteExpense('${exp.id}')" title="Delete expense" class="text-rose-500 hover:text-rose-700 p-1 rounded hover:bg-rose-50">
+            <button onclick="deleteExpense('${exp.id}')" title="Delete expense" class="text-rose-500 hover:text-rose-700 p-1.5 rounded-lg hover:bg-rose-50 transition-colors">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
             </button>
           </div>
@@ -1018,7 +1017,7 @@
     function renderDesktopTable(filteredExpenses) {
       desktopExpenseListEl.innerHTML = '';
       if (filteredExpenses.length === 0) {
-        desktopExpenseListEl.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-400 italic">No expenses logged for this month.</td></tr>`;
+        desktopExpenseListEl.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-slate-400 italic">No expenses logged for this month.</td></tr>`;
         return;
       }
 
@@ -1029,10 +1028,7 @@
           <td class="py-3 text-slate-600 whitespace-nowrap">${exp.date}</td>
           <td class="py-3 font-medium text-slate-800">${escapeHTML(exp.title)}</td>
           <td class="py-3"><span class="px-2.5 py-1 text-xs font-medium bg-slate-100 text-slate-600 rounded-full">${escapeHTML(exp.category)}</span></td>
-          <td class="py-3 font-semibold text-slate-900">₹${exp.amount.toFixed(2)}</td>
-          <td class="py-3 text-right">
-            <button onclick="deleteExpense('${exp.id}')" class="text-rose-500 hover:text-rose-700 text-xs font-semibold px-2 py-1 rounded hover:bg-rose-50">Delete</button>
-          </td>
+          <td class="py-3 font-semibold text-slate-900 text-right">₹${exp.amount.toFixed(2)}</td>
         `;
         desktopExpenseListEl.appendChild(tr);
       });
@@ -1049,19 +1045,14 @@
         const card = document.createElement('div');
         card.className = 'flex justify-between items-center p-3.5 bg-slate-50 border border-slate-100 rounded-lg';
         card.innerHTML = `
-          <div class="space-y-1">
-            <p class="font-bold text-slate-800 text-sm">${escapeHTML(exp.title)}</p>
+          <div class="space-y-1 min-w-0 pr-3">
+            <p class="font-bold text-slate-800 text-sm truncate">${escapeHTML(exp.title)}</p>
             <div class="flex items-center gap-2">
               <span class="text-[10px] font-semibold bg-slate-200 text-slate-700 px-2 py-0.5 rounded">${escapeHTML(exp.category)}</span>
               <span class="text-xs text-slate-400">${exp.date}</span>
             </div>
           </div>
-          <div class="flex items-center gap-3">
-            <span class="font-bold text-slate-900 text-base">₹${exp.amount.toFixed(2)}</span>
-            <button onclick="deleteExpense('${exp.id}')" class="text-rose-500 hover:text-rose-700 p-1">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-            </button>
-          </div>
+          <span class="font-bold text-slate-900 text-base shrink-0">₹${exp.amount.toFixed(2)}</span>
         `;
         mobileExpenseListEl.appendChild(card);
       });
